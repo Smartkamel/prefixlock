@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Production Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![PrefixLock MCP server](https://glama.ai/mcp/servers/Smartkamel/prefixlock/badges/score.svg)](https://glama.ai/mcp/servers/Smartkamel/prefixlock)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-smartkamel-prefixlock-6915a369/badge.svg)](https://www.tensorblock.co/mcp/servers/github-smartkamel-prefixlock-6915a369)
 
 **Lockfile, semantic JSON Schema breaking change gate, and `$0.00` offline cassette replay runner for MCP servers and AI coding agent prompt prefixes.**
 
