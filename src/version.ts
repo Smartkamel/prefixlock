@@ -1,0 +1,3 @@
+export const PREFIXLOCK_VERSION = "0.1.0";
+export const LOCKFILE_SCHEMA_VERSION = 1;
+export const CASSETTE_SCHEMA_VERSION = 1;

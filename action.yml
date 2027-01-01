@@ -1,0 +1,108 @@
+name: "PrefixLock MCP Schema and Prompt Contract Gate"
+description: "Lock MCP tool schemas and prompt prefixes in CI to block breaking changes and cache busts."
+author: "Smartkamel"
+branding:
+  icon: "lock"
+  color: "blue"
+
+inputs:
+  lockfile:
+    description: "Path to the baseline prefixlock.json contract file"
+    required: false
+    default: "prefixlock.json"
+  config:
+    description: "Optional MCP JSON config path (.mcp.json, .cursor/mcp.json)"
+    required: false
+    default: ""
+  from-json:
+    description: "Optional candidate tools/list JSON or lockfile path for offline checking"
+    required: false
+    default: ""
+  fail-on:
+    description: "Failure threshold: breaking, cache-bust, budget, any, or none"
+    required: false
+    default: "breaking"
+  max-tokens:
+    description: "Optional maximum allowed total prefix tokens per turn"
+    required: false
+    default: ""
+  max-token-delta:
+    description: "Optional maximum allowed token growth vs baseline"
+    required: false
+    default: ""
+  node-version:
+    description: "Node.js version to configure for running PrefixLock"
+    required: false
+    default: "20"
+
+outputs:
+  passed:
+    description: "Whether the PrefixLock contract gate passed (true or false)"
+    value: ${{ steps.check.outputs.passed }}
+  breaking-count:
+    description: "Number of breaking schema findings detected"
+    value: ${{ steps.check.outputs.breaking-count }}
+  cache-bust-count:
+    description: "Number of prompt cache bust findings detected"
+    value: ${{ steps.check.outputs.cache-bust-count }}
+  total-tokens:
+    description: "Candidate prompt prefix tokens per turn"
+    value: ${{ steps.check.outputs.total-tokens }}
+  token-delta:
+    description: "Signed token delta relative to the baseline lockfile"
+    value: ${{ steps.check.outputs.token-delta }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Run PrefixLock contract check
+      id: check
+      shell: bash
+      env:
+        LOCKFILE: ${{ inputs.lockfile }}
+        CONFIG_PATH: ${{ inputs.config }}
+        FROM_JSON: ${{ inputs.from-json }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        MAX_TOKENS: ${{ inputs.max-tokens }}
+        MAX_TOKEN_DELTA: ${{ inputs.max-token-delta }}
+      run: |
+        if [ -f "${{ github.action_path }}/dist/cli.js" ]; then
+          RUNNER=(node "${{ github.action_path }}/dist/cli.js")
+        else
+          RUNNER=(npx --yes prefixlock@0.1.0)
+        fi
+        ARGS=(check --lockfile "$LOCKFILE" --fail-on "$FAIL_ON")
+        if [ -n "$CONFIG_PATH" ]; then ARGS+=(--config "$CONFIG_PATH"); fi
+        if [ -n "$FROM_JSON" ]; then ARGS+=(--from-json "$FROM_JSON"); fi
+        if [ -n "$MAX_TOKENS" ]; then ARGS+=(--max-tokens "$MAX_TOKENS"); fi
+        if [ -n "$MAX_TOKEN_DELTA" ]; then ARGS+=(--max-token-delta "$MAX_TOKEN_DELTA"); fi
+
+        set +e
+        REPORT_JSON="$("${RUNNER[@]}" "${ARGS[@]}" --json)"
+        EXIT_CODE=$?
+        REPORT_MD="$("${RUNNER[@]}" "${ARGS[@]}" --markdown)"
+        set -e
+
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          printf "%s\n" "$REPORT_MD" >> "$GITHUB_STEP_SUMMARY"
+        fi
+        printf "%s\n" "$REPORT_MD"
+
+        node -e '
+          const fs = require("node:fs");
+          const report = JSON.parse(process.argv[1]);
+          const out = process.env.GITHUB_OUTPUT;
+          if (out) {
+            fs.appendFileSync(out, `passed=${report.passed}\n`);
+            fs.appendFileSync(out, `breaking-count=${report.counts.breaking}\n`);
+            fs.appendFileSync(out, `cache-bust-count=${report.counts.cache_bust}\n`);
+            fs.appendFileSync(out, `total-tokens=${report.candidateTokens}\n`);
+            fs.appendFileSync(out, `token-delta=${report.tokenDelta}\n`);
+          }
+        ' "$REPORT_JSON"
+        exit "$EXIT_CODE"

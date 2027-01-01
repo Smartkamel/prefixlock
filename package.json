@@ -1,0 +1,54 @@
+{
+  "name": "prefixlock",
+  "version": "0.1.0",
+  "mcpName": "io.github.Smartkamel/prefixlock",
+  "description": "Zero dependency MCP tool schema lockfile, prompt prefix breaking change gate, and offline cassette replay runner for CI.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/Smartkamel/prefixlock#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Smartkamel/prefixlock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Smartkamel/prefixlock/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "prompt-cache",
+    "json-schema",
+    "contract-testing",
+    "cassette",
+    "replay",
+    "ai-agents",
+    "claude-code",
+    "ci"
+  ],
+  "bin": {
+    "prefixlock": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "skills",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test",
+    "demo": "node dist/cli.js demo"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

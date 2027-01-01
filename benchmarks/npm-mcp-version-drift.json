@@ -1,0 +1,810 @@
+{
+  "generatedAt": "2027-01-01T12:17:44.299Z",
+  "pairs": [
+    {
+      "id": "server-filesystem",
+      "package": "@modelcontextprotocol/server-filesystem",
+      "beforeVersion": "2025.7.29",
+      "afterVersion": "2.6.0",
+      "status": "ok",
+      "beforeTools": 14,
+      "afterTools": 18,
+      "beforeTokens": 1415,
+      "afterTokens": 5871,
+      "tokenDelta": 4456,
+      "tokenDeltaPct": 314.9,
+      "beforeOutputSchemaPct": 0,
+      "afterOutputSchemaPct": 16.2,
+      "counts": {
+        "breaking": 17,
+        "cache_bust": 26,
+        "budget_exceeded": 0,
+        "safe_additive": 13
+      },
+      "firstInvalidatedTokenOffset": 0,
+      "estimated20TurnOpusPenaltyUsd": 0.641407,
+      "topFindings": [
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "create_directory",
+          "path": "input.path",
+          "message": "Required input parameter \"path\" added at input"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "schema_metadata_changed",
+          "tool": "create_directory",
+          "path": "output",
+          "message": "Tool \"create_directory\" added outputSchema (increases prompt prefix tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "directory_tree",
+          "message": "Tool \"directory_tree\" description edited (90 -> 119 tokens)"
+        },
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "directory_tree",
+          "path": "input.path",
+          "message": "Required input parameter \"path\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "directory_tree",
+          "path": "input.depth",
+          "message": "Optional input parameter \"depth\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "directory_tree",
+          "path": "input.excludePatterns",
+          "message": "Optional input parameter \"excludePatterns\" added at input"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "schema_metadata_changed",
+          "tool": "directory_tree",
+          "path": "output",
+          "message": "Tool \"directory_tree\" added outputSchema (increases prompt prefix tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "edit_file",
+          "message": "Tool \"edit_file\" description edited (47 -> 193 tokens)"
+        },
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "edit_file",
+          "path": "input.edits",
+          "message": "Required input parameter \"edits\" added at input"
+        },
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "edit_file",
+          "path": "input.path",
+          "message": "Required input parameter \"path\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "edit_file",
+          "path": "input.dryRun",
+          "message": "Optional input parameter \"dryRun\" added at input"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "schema_metadata_changed",
+          "tool": "edit_file",
+          "path": "output",
+          "message": "Tool \"edit_file\" added outputSchema (increases prompt prefix tokens)"
+        }
+      ]
+    },
+    {
+      "id": "server-memory",
+      "package": "@modelcontextprotocol/server-memory",
+      "beforeVersion": "2025.8.4",
+      "afterVersion": "2.2.4",
+      "status": "ok",
+      "beforeTools": 9,
+      "afterTools": 9,
+      "beforeTokens": 974,
+      "afterTokens": 4081,
+      "tokenDelta": 3107,
+      "tokenDeltaPct": 319,
+      "beforeOutputSchemaPct": 0,
+      "afterOutputSchemaPct": 38.6,
+      "counts": {
+        "breaking": 1,
+        "cache_bust": 21,
+        "budget_exceeded": 0,
+        "safe_additive": 5
+      },
+      "firstInvalidatedTokenOffset": 0,
+      "estimated20TurnOpusPenaltyUsd": 0.445849,
+      "topFindings": [
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "add_observations",
+          "message": "Tool \"add_observations\" description edited (16 -> 54 tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "add_observations",
+          "path": "input.observations",
+          "message": "Schema description added or removed at input.observations"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "schema_metadata_changed",
+          "tool": "add_observations",
+          "path": "output",
+          "message": "Tool \"add_observations\" added outputSchema (increases prompt prefix tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "create_entities",
+          "message": "Tool \"create_entities\" description edited (13 -> 74 tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "create_entities",
+          "path": "input.entities",
+          "message": "Schema description added or removed at input.entities"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "schema_metadata_changed",
+          "tool": "create_entities",
+          "path": "output",
+          "message": "Tool \"create_entities\" added outputSchema (increases prompt prefix tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "create_relations",
+          "message": "Tool \"create_relations\" description edited (27 -> 65 tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "create_relations",
+          "path": "input.relations",
+          "message": "Schema description added or removed at input.relations"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "schema_metadata_changed",
+          "tool": "create_relations",
+          "path": "output",
+          "message": "Tool \"create_relations\" added outputSchema (increases prompt prefix tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "delete_entities",
+          "message": "Tool \"delete_entities\" description edited (20 -> 82 tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "schema_metadata_changed",
+          "tool": "delete_entities",
+          "path": "output",
+          "message": "Tool \"delete_entities\" added outputSchema (increases prompt prefix tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "delete_observations",
+          "path": "input.deletions",
+          "message": "Schema description added or removed at input.deletions"
+        }
+      ]
+    },
+    {
+      "id": "server-sequential-thinking",
+      "package": "@modelcontextprotocol/server-sequential-thinking",
+      "beforeVersion": "2025.11.25",
+      "afterVersion": "2.2.2",
+      "status": "ok",
+      "beforeTools": 1,
+      "afterTools": 1,
+      "beforeTokens": 1167,
+      "afterTokens": 729,
+      "tokenDelta": -438,
+      "tokenDeltaPct": -37.5,
+      "beforeOutputSchemaPct": 9.3,
+      "afterOutputSchemaPct": 15.2,
+      "counts": {
+        "breaking": 0,
+        "cache_bust": 1,
+        "budget_exceeded": 0,
+        "safe_additive": 3
+      },
+      "firstInvalidatedTokenOffset": 0,
+      "estimated20TurnOpusPenaltyUsd": 0.079643,
+      "topFindings": [
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "sequentialthinking",
+          "message": "Tool \"sequentialthinking\" description edited (696 -> 253 tokens)"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "input_type_widened",
+          "tool": "sequentialthinking",
+          "path": "input.isRevision",
+          "message": "Input schema type at input.isRevision widened from [boolean] to [boolean, string]"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "input_type_widened",
+          "tool": "sequentialthinking",
+          "path": "input.needsMoreThoughts",
+          "message": "Input schema type at input.needsMoreThoughts widened from [boolean] to [boolean, string]"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "input_type_widened",
+          "tool": "sequentialthinking",
+          "path": "input.nextThoughtNeeded",
+          "message": "Input schema type at input.nextThoughtNeeded widened from [boolean] to [boolean, string]"
+        }
+      ]
+    },
+    {
+      "id": "server-everything",
+      "package": "@modelcontextprotocol/server-everything",
+      "beforeVersion": "2025.9.24",
+      "afterVersion": "2.5.1",
+      "status": "ok",
+      "beforeTools": 10,
+      "afterTools": 16,
+      "beforeTokens": 1343,
+      "afterTokens": 3558,
+      "tokenDelta": 2215,
+      "tokenDeltaPct": 164.9,
+      "beforeOutputSchemaPct": 7.4,
+      "afterOutputSchemaPct": 5.6,
+      "counts": {
+        "breaking": 9,
+        "cache_bust": 2,
+        "budget_exceeded": 0,
+        "safe_additive": 15
+      },
+      "firstInvalidatedTokenOffset": 0,
+      "estimated20TurnOpusPenaltyUsd": 0.388711,
+      "topFindings": [
+        {
+          "severity": "cache_bust",
+          "code": "instructions_changed",
+          "message": "Server \"server-everything\" instructions changed (328 -> 946 tokens)"
+        },
+        {
+          "severity": "breaking",
+          "code": "tool_removed",
+          "tool": "add",
+          "message": "Tool \"add\" was removed from server \"server-everything\""
+        },
+        {
+          "severity": "breaking",
+          "code": "tool_removed",
+          "tool": "annotatedMessage",
+          "message": "Tool \"annotatedMessage\" was removed from server \"server-everything\""
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "echo",
+          "message": "Tool \"echo\" description edited (6 -> 7 tokens)"
+        },
+        {
+          "severity": "breaking",
+          "code": "tool_removed",
+          "tool": "getResourceLinks",
+          "message": "Tool \"getResourceLinks\" was removed from server \"server-everything\""
+        },
+        {
+          "severity": "breaking",
+          "code": "tool_removed",
+          "tool": "getResourceReference",
+          "message": "Tool \"getResourceReference\" was removed from server \"server-everything\""
+        },
+        {
+          "severity": "breaking",
+          "code": "tool_removed",
+          "tool": "getTinyImage",
+          "message": "Tool \"getTinyImage\" was removed from server \"server-everything\""
+        },
+        {
+          "severity": "breaking",
+          "code": "tool_removed",
+          "tool": "longRunningOperation",
+          "message": "Tool \"longRunningOperation\" was removed from server \"server-everything\""
+        },
+        {
+          "severity": "breaking",
+          "code": "tool_removed",
+          "tool": "printEnv",
+          "message": "Tool \"printEnv\" was removed from server \"server-everything\""
+        },
+        {
+          "severity": "breaking",
+          "code": "tool_removed",
+          "tool": "sampleLLM",
+          "message": "Tool \"sampleLLM\" was removed from server \"server-everything\""
+        },
+        {
+          "severity": "breaking",
+          "code": "tool_removed",
+          "tool": "structuredContent",
+          "message": "Tool \"structuredContent\" was removed from server \"server-everything\""
+        },
+        {
+          "severity": "safe_additive",
+          "code": "tool_added",
+          "tool": "get-annotated-message",
+          "message": "Tool \"get-annotated-message\" added to server \"server-everything\" (+160 tokens/turn)"
+        }
+      ]
+    },
+    {
+      "id": "context7-mcp",
+      "package": "@upstash/context7-mcp",
+      "beforeVersion": "2.0.1",
+      "afterVersion": "4.9.22",
+      "status": "ok",
+      "beforeTools": 2,
+      "afterTools": 2,
+      "beforeTokens": 943,
+      "afterTokens": 1990,
+      "tokenDelta": 1047,
+      "tokenDeltaPct": 111,
+      "beforeOutputSchemaPct": 0,
+      "afterOutputSchemaPct": 0,
+      "counts": {
+        "breaking": 0,
+        "cache_bust": 7,
+        "budget_exceeded": 0,
+        "safe_additive": 2
+      },
+      "firstInvalidatedTokenOffset": 0,
+      "estimated20TurnOpusPenaltyUsd": 0.217407,
+      "topFindings": [
+        {
+          "severity": "cache_bust",
+          "code": "instructions_changed",
+          "message": "Server \"context7-mcp\" instructions changed (22 -> 415 tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "query-docs",
+          "message": "Tool \"query-docs\" description edited (128 -> 323 tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "query-docs",
+          "path": "input.libraryId",
+          "message": "Schema description changed at input.libraryId"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "query-docs",
+          "path": "input.query",
+          "message": "Schema description changed at input.query"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "query-docs",
+          "path": "input.language",
+          "message": "Optional input parameter \"language\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "query-docs",
+          "path": "input.version",
+          "message": "Optional input parameter \"version\" added at input"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "resolve-library-id",
+          "message": "Tool \"resolve-library-id\" description edited (336 -> 466 tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "resolve-library-id",
+          "path": "input.libraryName",
+          "message": "Schema description changed at input.libraryName"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "resolve-library-id",
+          "path": "input.query",
+          "message": "Schema description changed at input.query"
+        }
+      ]
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "package": "chrome-devtools-mcp",
+      "beforeVersion": "0.10.1",
+      "afterVersion": "1.17.0",
+      "status": "ok",
+      "beforeTools": 26,
+      "afterTools": 38,
+      "beforeTokens": 4190,
+      "afterTokens": 10085,
+      "tokenDelta": 5895,
+      "tokenDeltaPct": 140.7,
+      "beforeOutputSchemaPct": 0,
+      "afterOutputSchemaPct": 0,
+      "counts": {
+        "breaking": 48,
+        "cache_bust": 30,
+        "budget_exceeded": 0,
+        "safe_additive": 49
+      },
+      "firstInvalidatedTokenOffset": 0,
+      "estimated20TurnOpusPenaltyUsd": 1.101786,
+      "topFindings": [
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "click",
+          "path": "input.pageId",
+          "message": "Required input parameter \"pageId\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "click",
+          "path": "input.includeSnapshot",
+          "message": "Optional input parameter \"includeSnapshot\" added at input"
+        },
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "close_page",
+          "path": "input.pageId",
+          "message": "Required input parameter \"pageId\" added at input"
+        },
+        {
+          "severity": "breaking",
+          "code": "closed_input_property_removed",
+          "tool": "close_page",
+          "path": "input.pageIdx",
+          "message": "Input property \"pageIdx\" removed at input (additionalProperties is false)"
+        },
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "drag",
+          "path": "input.pageId",
+          "message": "Required input parameter \"pageId\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "drag",
+          "path": "input.includeSnapshot",
+          "message": "Optional input parameter \"includeSnapshot\" added at input"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "emulate",
+          "message": "Tool \"emulate\" description edited (12 -> 41 tokens)"
+        },
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "emulate",
+          "path": "input.pageId",
+          "message": "Required input parameter \"pageId\" added at input"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "emulate",
+          "path": "input.cpuThrottlingRate",
+          "message": "Schema description changed at input.cpuThrottlingRate"
+        },
+        {
+          "severity": "breaking",
+          "code": "input_enum_narrowed",
+          "tool": "emulate",
+          "path": "input.networkConditions",
+          "message": "Input enum at input.networkConditions removed allowed value(s): \"No emulation\""
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "emulate",
+          "path": "input.networkConditions",
+          "message": "Schema description changed at input.networkConditions"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "emulate",
+          "path": "input.colorScheme",
+          "message": "Optional input parameter \"colorScheme\" added at input"
+        }
+      ]
+    },
+    {
+      "id": "playwright-mcp",
+      "package": "@playwright/mcp",
+      "beforeVersion": "0.0.33",
+      "afterVersion": "0.0.88",
+      "status": "ok",
+      "beforeTools": 24,
+      "afterTools": 25,
+      "beforeTokens": 3306,
+      "afterTokens": 5758,
+      "tokenDelta": 2452,
+      "tokenDeltaPct": 74.2,
+      "beforeOutputSchemaPct": 0,
+      "afterOutputSchemaPct": 0,
+      "counts": {
+        "breaking": 23,
+        "cache_bust": 15,
+        "budget_exceeded": 0,
+        "safe_additive": 30
+      },
+      "firstInvalidatedTokenOffset": 0,
+      "estimated20TurnOpusPenaltyUsd": 0.629061,
+      "topFindings": [
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "browser_click",
+          "path": "input.target",
+          "message": "Required input parameter \"target\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "required_param_relaxed",
+          "tool": "browser_click",
+          "path": "input.element",
+          "message": "Previously required parameter \"element\" is now optional at input"
+        },
+        {
+          "severity": "breaking",
+          "code": "closed_input_property_removed",
+          "tool": "browser_click",
+          "path": "input.ref",
+          "message": "Input property \"ref\" removed at input (additionalProperties is false)"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "browser_click",
+          "path": "input.modifiers",
+          "message": "Optional input parameter \"modifiers\" added at input"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "browser_close",
+          "message": "Tool \"browser_close\" description edited (4 -> 9 tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "browser_console_messages",
+          "message": "Tool \"browser_console_messages\" description edited (7 -> 17 tokens)"
+        },
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "browser_console_messages",
+          "path": "input.level",
+          "message": "Required input parameter \"level\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "browser_console_messages",
+          "path": "input.all",
+          "message": "Optional input parameter \"all\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "browser_console_messages",
+          "path": "input.filename",
+          "message": "Optional input parameter \"filename\" added at input"
+        },
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "browser_drag",
+          "path": "input.endTarget",
+          "message": "Required input parameter \"endTarget\" added at input"
+        },
+        {
+          "severity": "breaking",
+          "code": "required_param_added",
+          "tool": "browser_drag",
+          "path": "input.startTarget",
+          "message": "Required input parameter \"startTarget\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "required_param_relaxed",
+          "tool": "browser_drag",
+          "path": "input.endElement",
+          "message": "Previously required parameter \"endElement\" is now optional at input"
+        }
+      ]
+    },
+    {
+      "id": "mcp-server-chart",
+      "package": "@antv/mcp-server-chart",
+      "beforeVersion": "0.5.1",
+      "afterVersion": "0.9.10",
+      "status": "ok",
+      "beforeTools": 15,
+      "afterTools": 27,
+      "beforeTokens": 5208,
+      "afterTokens": 15760,
+      "tokenDelta": 10552,
+      "tokenDeltaPct": 202.6,
+      "beforeOutputSchemaPct": 0,
+      "afterOutputSchemaPct": 0,
+      "counts": {
+        "breaking": 4,
+        "cache_bust": 15,
+        "budget_exceeded": 0,
+        "safe_additive": 47
+      },
+      "firstInvalidatedTokenOffset": 0,
+      "estimated20TurnOpusPenaltyUsd": 1.72178,
+      "topFindings": [
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "generate_area_chart",
+          "path": "input.data",
+          "message": "Schema description changed at input.data"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "input_enum_widened",
+          "tool": "generate_area_chart",
+          "path": "input.theme",
+          "message": "Input enum at input.theme added allowed value(s): \"dark\""
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "generate_area_chart",
+          "path": "input.style",
+          "message": "Optional input parameter \"style\" added at input"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "generate_bar_chart",
+          "message": "Tool \"generate_bar_chart\" description edited (39 -> 42 tokens)"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "generate_bar_chart",
+          "path": "input.data",
+          "message": "Schema description changed at input.data"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "input_enum_widened",
+          "tool": "generate_bar_chart",
+          "path": "input.theme",
+          "message": "Input enum at input.theme added allowed value(s): \"dark\""
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "generate_bar_chart",
+          "path": "input.style",
+          "message": "Optional input parameter \"style\" added at input"
+        },
+        {
+          "severity": "cache_bust",
+          "code": "description_changed",
+          "tool": "generate_column_chart",
+          "path": "input.data",
+          "message": "Schema description changed at input.data"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "input_enum_widened",
+          "tool": "generate_column_chart",
+          "path": "input.theme",
+          "message": "Input enum at input.theme added allowed value(s): \"dark\""
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "generate_column_chart",
+          "path": "input.style",
+          "message": "Optional input parameter \"style\" added at input"
+        },
+        {
+          "severity": "safe_additive",
+          "code": "input_enum_widened",
+          "tool": "generate_dual_axes_chart",
+          "path": "input.theme",
+          "message": "Input enum at input.theme added allowed value(s): \"dark\""
+        },
+        {
+          "severity": "safe_additive",
+          "code": "optional_param_added",
+          "tool": "generate_dual_axes_chart",
+          "path": "input.style",
+          "message": "Optional input parameter \"style\" added at input"
+        }
+      ]
+    },
+    {
+      "id": "agentshunt",
+      "package": "agentshunt",
+      "beforeVersion": "0.6.0",
+      "afterVersion": "0.8.0",
+      "status": "ok",
+      "beforeTools": 5,
+      "afterTools": 6,
+      "beforeTokens": 994,
+      "afterTokens": 1181,
+      "tokenDelta": 187,
+      "tokenDeltaPct": 18.8,
+      "beforeOutputSchemaPct": 0,
+      "afterOutputSchemaPct": 0,
+      "counts": {
+        "breaking": 0,
+        "cache_bust": 0,
+        "budget_exceeded": 0,
+        "safe_additive": 2
+      },
+      "firstInvalidatedTokenOffset": 219,
+      "estimated20TurnOpusPenaltyUsd": 0.105098,
+      "topFindings": [
+        {
+          "severity": "safe_additive",
+          "code": "input_enum_widened",
+          "tool": "list_cache_breaks",
+          "path": "input.kind",
+          "message": "Input enum at input.kind added allowed value(s): \"tail_break\""
+        },
+        {
+          "severity": "safe_additive",
+          "code": "tool_added",
+          "tool": "audit_mcp_servers",
+          "message": "Tool \"audit_mcp_servers\" added to server \"agentshunt\" (+183 tokens/turn)"
+        }
+      ]
+    }
+  ]
+}
