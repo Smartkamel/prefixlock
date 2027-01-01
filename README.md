@@ -1,8 +1,10 @@
 # PrefixLock
 
+[![npm version](https://img.shields.io/npm/v/prefixlock.svg)](https://www.npmjs.com/package/prefixlock)
 [![CI](https://github.com/Smartkamel/prefixlock/actions/workflows/ci.yml/badge.svg)](https://github.com/Smartkamel/prefixlock/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Production Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
+[![PrefixLock MCP server](https://glama.ai/mcp/servers/Smartkamel/prefixlock/badges/score.svg)](https://glama.ai/mcp/servers/Smartkamel/prefixlock)
 
 **Lockfile, semantic JSON Schema breaking change gate, and `$0.00` offline cassette replay runner for MCP servers and AI coding agent prompt prefixes.**
 
@@ -107,7 +109,7 @@ jobs:
 
 ## Local Stdio MCP Server (`prefixlock mcp`)
 
-Attach PrefixLock directly to Claude Code, Cursor, or any MCP client (`io.github.Smartkamel/prefixlock` on the Official MCP Registry):
+Attach PrefixLock directly to Claude Code, Cursor, or any MCP client (`io.github.Smartkamel/prefixlock` on the Official MCP Registry, listed on [Glama MCP Directory and Inspector](https://glama.ai/mcp/servers/Smartkamel/prefixlock)):
 
 ```bash
 claude mcp add prefixlock -- npx -y prefixlock mcp
