@@ -182,6 +182,32 @@ describe("Semantic JSON Schema Breaking Change & Cache Bust Diffing", () => {
     expect(strictCache.exitCode).toBe(1);
   });
 
+  test("reports shared tool wire reorder alongside added and removed tools in one report", () => {
+    const alpha = { name: "alpha", description: "Alpha tool", inputSchema: { type: "object", properties: {} } };
+    const beta = { name: "beta", description: "Beta tool", inputSchema: { type: "object", properties: {} } };
+    const gamma = { name: "gamma", description: "Gamma tool", inputSchema: { type: "object", properties: {} } };
+    const delta = { name: "delta", description: "Delta tool", inputSchema: { type: "object", properties: {} } };
+
+    const base = makeLock([alpha, beta, gamma]);
+    const reorderedWithMembershipChange = makeLock([beta, alpha, delta]);
+    const combined = diffPrefixContracts(base, reorderedWithMembershipChange, { failOn: "breaking" });
+
+    expect(combined.passed).toBe(false);
+    const orderFinding = combined.findings.find((f) => f.code === "raw_order_drifted");
+    expect(orderFinding).toBeDefined();
+    expect(orderFinding!.before).toEqual(["alpha", "beta"]);
+    expect(orderFinding!.after).toEqual(["beta", "alpha"]);
+    expect(combined.findings.some((f) => f.code === "tool_removed" && f.tool === "gamma")).toBe(true);
+    expect(combined.findings.some((f) => f.code === "tool_added" && f.tool === "delta")).toBe(true);
+
+    // When membership changes without reordering shared tools, raw_order_drifted must stay silent
+    const preservedSharedOrder = makeLock([alpha, delta, beta]);
+    const membershipOnly = diffPrefixContracts(base, preservedSharedOrder, { failOn: "breaking" });
+    expect(membershipOnly.findings.some((f) => f.code === "raw_order_drifted")).toBe(false);
+    expect(membershipOnly.findings.some((f) => f.code === "tool_removed" && f.tool === "gamma")).toBe(true);
+    expect(membershipOnly.findings.some((f) => f.code === "tool_added" && f.tool === "delta")).toBe(true);
+  });
+
   test("classifies safe additive schema evolution without failing breaking gate", () => {
     const base = makeLock([
       {
